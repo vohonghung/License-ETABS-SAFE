@@ -16,6 +16,13 @@ service cloud.firestore {
         allow read, write: if true;
       }
     }
+    // RHfem test: ảnh chụp lỗi/thao tác chậm — 1 document / ảnh (JPEG nén, dạng data URL).
+    // Chặn document quá lớn để không ai ghi nhầm file nặng vào.
+    match /rhfemShots/{shotId} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.dataUrl is string
+                            && request.resource.data.dataUrl.size() < 1000000;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

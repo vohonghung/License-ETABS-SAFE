@@ -1229,6 +1229,300 @@
         grid-template-columns: 1fr
       }
     }
+
+    /* ---------- RHfem test rollout ---------- */
+    .rf-countdown {
+      text-align: right;
+      font-size: 13px;
+      color: var(--ink2)
+    }
+
+    .rf-countdown b {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--accent)
+    }
+
+    .rf-countdown.late b {
+      color: var(--warn)
+    }
+
+    .rf-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px 0 4px
+    }
+
+    .rf-progress {
+      flex: 1;
+      min-width: 180px;
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    .rf-progress>span,
+    .rf-minibar>span {
+      display: block;
+      height: 100%;
+      background: var(--col-idea);
+      transition: width .3s var(--ease)
+    }
+
+    .rf-progress>span.full,
+    .rf-minibar>span.full {
+      background: var(--col-done)
+    }
+
+    .rf-minibar {
+      display: inline-block;
+      vertical-align: middle;
+      width: 90px;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-right: 6px
+    }
+
+    .rf-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px
+    }
+
+    .rf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--col-idea-soft);
+      color: var(--col-idea);
+      border-radius: var(--r-pill);
+      padding: 3px 4px 3px 10px;
+      font-size: 12.5px
+    }
+
+    .rf-chip.past {
+      background: var(--surface-2);
+      color: var(--ink2)
+    }
+
+    .rf-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 4px
+    }
+
+    .rf-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      margin: 4px 0 10px;
+      cursor: pointer
+    }
+
+    table.item-table.rf-table {
+      min-width: 0
+    }
+
+    .rf-table td {
+      white-space: nowrap
+    }
+
+    .rf-table td.rf-name {
+      white-space: normal;
+      min-width: 150px
+    }
+
+    .rf-table td.rf-wrap {
+      white-space: normal;
+      max-width: 170px
+    }
+
+    .rf-table .rf-minibar {
+      width: 60px
+    }
+
+    .rf-table .pill {
+      white-space: nowrap
+    }
+
+    table.item-table.rf-issues {
+      min-width: 0
+    }
+
+    table.item-table.rf-issues tbody tr {
+      cursor: default
+    }
+
+    .rf-issues td {
+      vertical-align: top
+    }
+
+    .rf-issues td:first-child {
+      padding-top: 14px
+    }
+
+    .rf-issues tr.active>td {
+      background: var(--accent-soft)
+    }
+
+    .rf-issues tr.over>td {
+      background: var(--accent-soft);
+      box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent)
+    }
+
+    .rf-issues textarea,
+    .rf-issues select {
+      width: 100%;
+      box-sizing: border-box;
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 6px 8px;
+      background: var(--surface)
+    }
+
+    .rf-issues textarea {
+      min-width: 200px;
+      resize: vertical
+    }
+
+    .rf-issues select {
+      min-width: 140px
+    }
+
+    .rf-issues td.rf-iss-shots {
+      min-width: 170px
+    }
+
+    .rf-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .rf-thumb {
+      position: relative;
+      width: 76px;
+      height: 56px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: var(--surface-2)
+    }
+
+    .rf-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in
+    }
+
+    .rf-thumb button {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      border: 0;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      padding: 0;
+      background: rgba(0, 0, 0, .6);
+      color: #fff;
+      cursor: pointer;
+      font-size: 10px
+    }
+
+    .rf-add-img {
+      margin-top: 6px;
+      border: 1px dashed var(--line);
+      background: var(--surface);
+      color: var(--ink2);
+      border-radius: var(--r-sm);
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer
+    }
+
+    .rf-add-img:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .rf-thumbs:empty+.rf-add-img {
+      margin-top: 0
+    }
+
+    .rf-shot-full {
+      margin-bottom: 18px
+    }
+
+    .rf-shot-full img {
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm)
+    }
+
+    .rf-shot-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--r-pill);
+      padding: 2px 10px;
+      font-size: 12px;
+      cursor: pointer
+    }
+
+    .rf-shot-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    table.item-table.rf-table tbody tr {
+      cursor: default
+    }
+
+    .rf-na {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink2);
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      padding: 1px 7px;
+      cursor: pointer;
+      margin-left: 4px
+    }
+
+    .rf-na:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .rf-table td.rf-text {
+      white-space: pre-wrap;
+      min-width: 180px;
+      max-width: 340px
+    }
+
+    .rf-del {
+      border: 0;
+      background: transparent;
+      color: var(--warn);
+      cursor: pointer;
+      font-size: 13px
+    }
   </style>
 </head>
 
@@ -1266,6 +1560,7 @@
       <button class="tab" data-tab="reg">Registration &amp; Weekly Schedule <span class="badge" id="qBadge"
           style="display:none">0</span></button>
       <button class="tab" data-tab="backlog">Optimization &amp; Training</button>
+      <button class="tab" data-tab="rhfem">🧪 RHfem Test</button>
       <button class="tab" data-tab="report">Reports</button>
       <button class="tab" data-tab="users" id="usersTabBtn" style="display:none">👤 Users</button>
     </div>
@@ -1274,6 +1569,7 @@
     <section class="pane" id="pane-dash">
       <div id="dashAlert"></div>
       <div id="wkToday"></div>
+      <div id="dashRhfem"></div>
       <div class="card">
         <div class="grp-title" style="margin-top:0">Backlog &amp; Training</div>
         <div class="row2">
@@ -1544,6 +1840,183 @@
       </div>
     </section>
 
+    <!-- RHFEM TEST ROLLOUT -->
+    <section class="pane" id="pane-rhfem" style="display:none">
+      <div class="card">
+        <div class="recon-head">
+          <div>
+            <h2 style="margin:0">🧪 RHfem Test Rollout</h2>
+            <p class="sub" style="margin:2px 0 0">RHfem will run alongside ETABS and gradually replace it in some steps —
+              so the team waits less for ETABS licenses when many projects run at once.</p>
+          </div>
+          <div class="rf-countdown" id="rfCountdown"></div>
+        </div>
+        <ol class="rules" style="margin:6px 0 0;padding-left:20px">
+          <li><b>Step 1 — Mandatory test for everyone, by 13/12.</b> Register your own completion date and test
+            schedule — the sooner the better. At least <b>12 hours</b> of testing during office hours, separate from
+            project time (extra testing after hours is optional). Test on a model or part of the work you are
+            responsible for, then submit a short summary: what you tried, results and issues. If your project schedule
+            is full, tick <i>"need a dedicated slot"</i> so your leader can arrange time.</li>
+          <li><b>Step 2 — Update RHfem</b> based on the test feedback, before real use.</li>
+          <li><b>Step 3 — Apply on projects</b>, starting with less time-critical ones, then expanding based on results.
+          </li>
+        </ol>
+      </div>
+
+      <div class="card" id="rfMyCard">
+        <div class="recon-head">
+          <div>
+            <h2 style="margin:0">📝 My RHfem test</h2>
+            <p class="sub" style="margin:2px 0 0" id="rfMeSub"></p>
+          </div>
+          <div style="text-align:right"><span class="sub">Logged in as</span><br><b id="rfPersonName">—</b></div>
+        </div>
+        <div class="rf-progress-row">
+          <div class="rf-progress"><span id="rfBar" style="width:0"></span></div>
+          <div id="rfHoursText"></div>
+          <span id="rfStatusPill"></span>
+        </div>
+
+        <div class="row2" style="margin-top:6px">
+          <div>
+            <div class="grp-title">1 · Completion date &amp; test schedule</div>
+            <div class="field"><label>Target completion date <span class="i18n">(no later than 13/12)</span></label>
+              <div style="display:flex;gap:8px"><input type="date" id="rfTarget" max="2026-12-13" style="flex:1">
+                <button class="btn primary small" id="rfTargetSave">Save</button>
+              </div>
+            </div>
+            <div class="field"><label>Planned test slots</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input type="date" id="rfPlanDate" max="2026-12-13" style="flex:1;min-width:140px">
+                <select id="rfPlanSess">
+                  <option value="Sáng">Morning</option>
+                  <option value="Chiều">Afternoon</option>
+                </select>
+                <button class="btn ghost small" id="rfPlanAdd">+ Add slot</button>
+              </div>
+              <div class="rf-chips" id="rfPlanList"></div>
+            </div>
+            <label class="rf-check"><input type="checkbox" id="rfNeedSlot"> Project schedule is full — need a dedicated
+              slot</label>
+            <div class="field" id="rfNeedSlotNoteWrap" style="display:none">
+              <input id="rfNeedSlotNote" placeholder="e.g. busy with project X until 10/12 — press Enter to save">
+            </div>
+          </div>
+          <div>
+            <div class="grp-title">2 · Log test hours</div>
+            <div class="row2" style="gap:8px">
+              <div class="field"><label>Date</label><input type="date" id="rfSesDate"></div>
+              <div class="field"><label>Hours</label><input type="number" id="rfSesHours" min="0.5" max="12"
+                  step="0.5" value="12"></div>
+            </div>
+            <div class="field"><label>Model / project used</label><input id="rfSesScope"
+                placeholder="e.g. Project ABC — tower B transfer slab"></div>
+            <div class="field"><label>What you tested <span class="i18n">(optional)</span></label><input id="rfSesNote"
+                placeholder="e.g. modelling, load combinations, compare results with ETABS"></div>
+            <label class="rf-check"><input type="checkbox" id="rfSesOt"> Outside office hours <span class="i18n">(optional
+                — not counted in the 12h)</span></label>
+            <button class="btn primary small" id="rfSesAdd">+ Log session</button>
+          </div>
+        </div>
+        <div class="item-table-wrap" style="margin-top:12px;max-height:260px">
+          <table class="item-table rf-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Hours</th>
+                <th>Model / project</th>
+                <th>What was tested</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rfSesBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grp-title">3 · Test summary — one row per issue</div>
+        <p class="sub" style="margin:0 0 8px">Add one row for each thing you found: an error, a slow step, a missing
+          feature or a result worth noting. Attach screenshots to a row: click the row and press <b>Ctrl+V</b>, drag
+          an image onto it, or use <b>＋ Image</b>. Rows save automatically.</p>
+        <div class="item-table-wrap">
+          <table class="item-table rf-issues">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Content <span class="i18n">(feature / step / model)</span></th>
+                <th>Issue / observation</th>
+                <th>Illustration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rfIssBody"></tbody>
+          </table>
+        </div>
+        <input type="file" id="rfShotInput" accept="image/*" multiple style="display:none">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn ghost" id="rfIssAdd">＋ Add row</button>
+          <button class="btn primary" id="rfSumSave">Submit summary</button>
+          <span class="sub" id="rfSumMeta"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="recon-head">
+          <div>
+            <h2 style="margin:0">👥 Team progress</h2>
+            <p class="sub" style="margin:2px 0 0" id="rfTeamSub"></p>
+          </div>
+          <button class="btn ghost small" id="rfExport">⭳ Export Excel</button>
+        </div>
+        <div class="item-tabs" id="rfTabs" style="margin-bottom:10px"></div>
+        <div class="item-table-wrap">
+          <table class="item-table rf-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Target</th>
+                <th>Next slot</th>
+                <th>Office hours</th>
+                <th>Summary</th>
+                <th>Need slot</th>
+                <th>Status</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="rfTeamBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="recon-head">
+          <div>
+            <h2 style="margin:0">💬 Feedback for Step 2</h2>
+            <p class="sub" style="margin:2px 0 0" id="rfFbSub">Every issue reported by the team — input for updating RHfem.</p>
+          </div>
+        </div>
+        <div class="item-tabs" id="rfFbTabs" style="margin-bottom:10px"></div>
+        <div class="item-table-wrap">
+          <table class="item-table rf-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Content</th>
+                <th>Issue / observation</th>
+                <th>Illustration</th>
+                <th>Added</th>
+              </tr>
+            </thead>
+            <tbody id="rfFeedbackBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- REPORTS -->
     <section class="pane" id="pane-report" style="display:none">
       <div class="row2">
@@ -1791,6 +2264,16 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="rfShotBg">
+    <div class="modal" style="max-width:1100px">
+      <div class="modal-head">
+        <h2 id="rfShotTitle" style="margin:0">Screenshots</h2>
+        <button class="btn ghost small" id="rfShotClose">Close</button>
+      </div>
+      <div id="rfShotView"></div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="trackingBg">
     <div class="modal tracking-modal">
       <div class="modal-head">
@@ -1903,7 +2386,7 @@
         handovers: [], wkSkipped: [], pw, wkMigratedV2: true,
         backlog: seedBacklog(), training: seedTraining(), itemsSeeded: true,
         implementationTracking: seedImplementationTracking(), implementationTrackingUpdates: seedImplementationTrackingUpdates(),
-        employees: []
+        employees: [], rhfem: []
       };
     }
     // EMPLOYEES là danh sách gốc cố định; db.employees là người được thêm sau (qua tab Thiết bị) — gộp lại, không trùng
@@ -2037,6 +2520,7 @@
       if (!Array.isArray(d.history)) d.history = [];
       if (!Array.isArray(d.queueLog)) d.queueLog = [];
       if (!Array.isArray(d.employees)) d.employees = [];
+      if (!Array.isArray(d.rhfem)) d.rhfem = [];
       if (!Array.isArray(d.week)) d.week = [];
       if (!Array.isArray(d.wkActivated)) d.wkActivated = [];
       if (!Array.isArray(d.handovers)) d.handovers = [];
@@ -2321,6 +2805,7 @@
     function renderDash() {
       renderWkToday();
       renderDashItemsSummary();
+      renderDashRhfem();
       const ge = document.getElementById('gridEtabs'), gs = document.getElementById('gridSafe');
       ge.innerHTML = ''; gs.innerHTML = '';
       LICENSES.forEach(l => (l.sw === 'ETABS' ? ge : gs).append(licCard(l)));
@@ -3882,8 +4367,596 @@
     function renderBacklog() { renderItemTabs('backlog'); renderItemBody('backlog'); }
     function renderTraining() { renderItemTabs('training'); renderItemBody('training'); }
 
+    /* ================== RHfem TEST ROLLOUT ==================
+       One record per person in db.rhfem (inside licmgr/state; image bytes live in the rhfemShots collection):
+       { name, target:'YYYY-MM-DD', plan:[{id,date,sess}], sessions:[{id,date,hours,ot,scope,note,at}],
+         issues:[{id,type,content,issue,at}], shots:[{id,issue,caption,createdAt}], summary:{submittedAt},
+         needSlot, needSlotNote, excluded, updatedAt, updatedBy }
+       Only office-hour sessions count toward the 12h minimum; overtime is logged separately. */
+    const RHFEM_DEADLINE = '2026-12-13';
+    const RHFEM_MIN_HOURS = 12;
+    const RHFEM_ST = {
+      none: { icon: '⚪', label: 'Not registered', cls: 'tr-not-started' },
+      reg: { icon: '📝', label: 'Registered', cls: 'st-todo' },
+      testing: { icon: '🔧', label: 'Testing', cls: 'tr-in-progress' },
+      summary: { icon: '✍️', label: '12h done — summary due', cls: 'tr-review' },
+      done: { icon: '✅', label: 'Completed', cls: 'tr-done' },
+      overdue: { icon: '🔴', label: 'Overdue', cls: 'tr-blocked' },
+      na: { icon: '—', label: 'N/A', cls: 'tr-not-started' }
+    };
+    const RHFEM_ST_ORDER = ['none', 'reg', 'testing', 'summary', 'done', 'overdue', 'na'];
+    let rhfemPerson = null;      // always the logged-in user — the "My RHfem test" card has no person picker
+    let rhfemFilter = 'all';
+
+    function ymd(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function dmy(s) { const p = String(s || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : '—'; }
+    function rhfemDaysLeft() {
+      const [y, m, d] = RHFEM_DEADLINE.split('-').map(Number);
+      const t = new Date();
+      return Math.round((new Date(y, m - 1, d) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+    }
+    function rhfemRec(name, create) {
+      if (!Array.isArray(db.rhfem)) db.rhfem = [];
+      let r = db.rhfem.find(x => x.name === name);
+      if (!r && create) {
+        r = { name, target: '', plan: [], sessions: [], issues: [], shots: [], summary: null, needSlot: false, needSlotNote: '', excluded: false, updatedAt: '', updatedBy: '' };
+        db.rhfem.push(r);
+      }
+      return r || null;
+    }
+    function rhfemHours(r) {
+      let inH = 0, otH = 0;
+      ((r && r.sessions) || []).forEach(s => { const h = Number(s.hours) || 0; if (s.ot) otH += h; else inH += h; });
+      return { inH: Math.round(inH * 10) / 10, otH: Math.round(otH * 10) / 10 };
+    }
+    function rhfemStatus(r) {
+      if (r && r.excluded) return 'na';
+      const h = rhfemHours(r).inH, submitted = !!(r && r.summary && r.summary.submittedAt);
+      if (submitted && h >= RHFEM_MIN_HOURS) return 'done';
+      if (ymd() > ((r && r.target) || RHFEM_DEADLINE)) return 'overdue';
+      if (!r || !r.target) return 'none';
+      if (h <= 0) return 'reg';
+      return h < RHFEM_MIN_HOURS ? 'testing' : 'summary';
+    }
+    function rhfemPill(st) { const s = RHFEM_ST[st]; return `<span class="pill ${s.cls}">${s.icon} ${s.label}</span>`; }
+    function rhfemRows() {
+      return allEmployees().map(name => { const r = rhfemRec(name, false); return { name, r, st: rhfemStatus(r), h: rhfemHours(r) }; });
+    }
+    function rhfemCounts(rows) {
+      const c = {}; RHFEM_ST_ORDER.forEach(k => c[k] = 0); rows.forEach(x => c[x.st]++); return c;
+    }
+    function rhfemSortedPlan(r) {
+      return ((r && r.plan) || []).slice().sort((a, b) => (a.date + (a.sess === 'Sáng' ? 0 : 1)).localeCompare(b.date + (b.sess === 'Sáng' ? 0 : 1)));
+    }
+    function rhfemNextSlot(r) {
+      const s = rhfemSortedPlan(r).find(p => p.date >= ymd());
+      return s ? dmy(s.date) + ' ' + dSess(s.sess) : '—';
+    }
+    function rhfemCountdownText() {
+      const dl = rhfemDaysLeft();
+      return dl > 0 ? dl + ' day' + (dl > 1 ? 's' : '') + ' left' : dl === 0 ? 'due today' : 'deadline passed';
+    }
+    function rhfemCanEdit() { return !!ME && !!rhfemPerson && canManage(rhfemPerson); }
+    function rhfemEditable() {
+      if (!rhfemCanEdit()) { toast('Only ' + rhfemPerson + ' or an admin can edit this.'); return null; }
+      return rhfemRec(rhfemPerson, true);
+    }
+    function rhfemTouch(r) { r.updatedAt = new Date().toISOString(); r.updatedBy = ME.name; save(); renderAll(); }
+    const rfEl = id => document.getElementById(id);
+
+    // fills the form inputs once after login (not on every realtime render, so typing isn't wiped)
+    function rhfemFillForm() {
+      const r = rhfemRec(rhfemPerson, false) || {};
+      rfEl('rfPersonName').textContent = rhfemPerson;
+      rfEl('rfTarget').value = r.target || RHFEM_DEADLINE; // pre-filled with the deadline; only saved when the user presses Save
+      rfEl('rfNeedSlot').checked = !!r.needSlot;
+      rfEl('rfNeedSlotNote').value = r.needSlotNote || '';
+      rfIssKey = ''; rfActiveIssue = null;               // rebuild the issue table for this person
+      rfEl('rfSesDate').value = ymd(); rfEl('rfSesDate').max = ymd();
+      rfEl('rfPlanDate').min = ymd(); rfEl('rfPlanDate').value = ymd() <= RHFEM_DEADLINE ? ymd() : '';
+      rfEl('rfSesScope').value = ''; rfEl('rfSesNote').value = ''; rfEl('rfSesOt').checked = false;
+      const ro = !rhfemCanEdit();
+      ['rfTarget', 'rfTargetSave', 'rfPlanDate', 'rfPlanSess', 'rfPlanAdd', 'rfNeedSlot', 'rfNeedSlotNote', 'rfSesDate', 'rfSesHours',
+        'rfSesScope', 'rfSesNote', 'rfSesOt', 'rfSesAdd', 'rfIssAdd', 'rfSumSave']
+        .forEach(id => rfEl(id).disabled = ro);
+    }
+
+    function renderRhfem() {
+      if (!rfEl('pane-rhfem')) return;
+      if (ME && rhfemPerson !== ME.name) { rhfemPerson = ME.name; rhfemFillForm(); }
+
+      const dl = rhfemDaysLeft();
+      rfEl('rfCountdown').className = 'rf-countdown' + (dl < 0 ? ' late' : '');
+      rfEl('rfCountdown').innerHTML = `Due 13/12<b>${dl >= 0 ? dl : '!'}</b>${rhfemCountdownText()}`;
+
+      // ---- the selected person's card ----
+      if (rhfemPerson) {
+        const r = rhfemRec(rhfemPerson, false), h = rhfemHours(r), st = rhfemStatus(r);
+        const pct = Math.min(100, h.inH / RHFEM_MIN_HOURS * 100);
+        rfEl('rfBar').style.width = pct + '%';
+        rfEl('rfBar').className = h.inH >= RHFEM_MIN_HOURS ? 'full' : '';
+        rfEl('rfHoursText').innerHTML = `<b>${h.inH} / ${RHFEM_MIN_HOURS} h</b> in office hours${h.otH ? ' · +' + h.otH + ' h outside' : ''}`;
+        rfEl('rfStatusPill').innerHTML = rhfemPill(st);
+        rfEl('rfMeSub').textContent = 'Your registration, test log and summary.'
+          + (r && r.updatedAt ? ' Last updated ' + nowStr(new Date(r.updatedAt).getTime()) + ' by ' + r.updatedBy + '.' : '');
+        const canEdit = rhfemCanEdit();
+
+        const today = ymd();
+        const plan = rhfemSortedPlan(r);
+        rfEl('rfPlanList').innerHTML = plan.length
+          ? plan.map(p => `<span class="rf-chip${p.date < today ? ' past' : ''}">${dmy(p.date)} · ${dSess(p.sess)}${canEdit ? `<button type="button" data-id="${p.id}" title="Remove">✕</button>` : ''}</span>`).join('')
+          : '<span class="sub">No slots planned yet.</span>';
+        rfEl('rfPlanList').querySelectorAll('button[data-id]').forEach(b => b.onclick = () => {
+          const rec = rhfemEditable(); if (!rec) return;
+          rec.plan = rec.plan.filter(p => String(p.id) !== b.dataset.id); rhfemTouch(rec);
+        });
+        rfEl('rfNeedSlotNoteWrap').style.display = rfEl('rfNeedSlot').checked ? '' : 'none';
+
+        const sessions = ((r && r.sessions) || []).slice().sort((a, b) => b.date.localeCompare(a.date) || b.at.localeCompare(a.at));
+        rfEl('rfSesBody').innerHTML = sessions.length ? '' : '<tr><td colspan="6" class="empty">No test sessions logged yet.</td></tr>';
+        sessions.forEach((s, i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="item-cell-mono">${sessions.length - i}</td><td>${dmy(s.date)}</td>
+            <td><b>${s.hours} h</b>${s.ot ? ' <span class="pill tr-not-started">outside hours</span>' : ''}</td>
+            <td class="rf-text">${esc(s.scope || '—')}</td><td class="rf-text">${esc(s.note || '—')}</td>
+            <td>${canEdit ? `<button type="button" class="rf-del" title="Delete this session">✕</button>` : ''}</td>`;
+          const del = tr.querySelector('.rf-del');
+          if (del) del.onclick = () => {
+            if (!confirm('Delete this test session (' + dmy(s.date) + ', ' + s.hours + ' h)?')) return;
+            const rec = rhfemEditable(); if (!rec) return;
+            rec.sessions = rec.sessions.filter(x => x.id !== s.id); rhfemTouch(rec);
+          };
+          rfEl('rfSesBody').append(tr);
+        });
+
+        const sub = r && r.summary;
+        rfEl('rfSumSave').textContent = sub && sub.submittedAt ? 'Update summary' : 'Submit summary';
+        rfEl('rfSumMeta').innerHTML = sub && sub.submittedAt
+          ? '✓ Submitted ' + nowStr(new Date(sub.submittedAt).getTime()) + (h.inH < RHFEM_MIN_HOURS ? ' · <b style="color:var(--warn)">status becomes Completed once 12 h are logged</b>' : '')
+          : 'Submit after testing — you can update it later.';
+        rhfemRenderIssues(r, canEdit);
+      }
+
+      // ---- team table ----
+      const rows = rhfemRows(), c = rhfemCounts(rows);
+      const inScope = rows.length - c.na;
+      const totalH = rows.reduce((a, x) => a + x.h.inH, 0);
+      rfEl('rfTeamSub').textContent = `${c.done} of ${inScope} completed · ${Math.round(totalH * 10) / 10} office hours logged in total.`;
+      const tabs = rfEl('rfTabs'); tabs.innerHTML = '';
+      [{ key: 'all', label: 'All', n: rows.length }].concat(RHFEM_ST_ORDER.map(k => ({ key: k, label: RHFEM_ST[k].icon + ' ' + RHFEM_ST[k].label, n: c[k] })))
+        .forEach(t => {
+          if (t.key !== 'all' && !t.n && rhfemFilter !== t.key) return;
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = 'item-tab' + (rhfemFilter === t.key ? ' active' : '');
+          b.textContent = t.label + ' ' + t.n;
+          b.onclick = () => { rhfemFilter = t.key; renderRhfem(); };
+          tabs.append(b);
+        });
+      const shown = rows.filter(x => rhfemFilter === 'all' || x.st === rhfemFilter);
+      const body = rfEl('rfTeamBody'); body.innerHTML = '';
+      if (!shown.length) body.innerHTML = '<tr><td colspan="9" class="empty">Nobody in this group.</td></tr>';
+      shown.forEach((x, i) => {
+        const r = x.r || {};
+        const pct = Math.min(100, x.h.inH / RHFEM_MIN_HOURS * 100);
+        const tr = document.createElement('tr');
+        if (x.name === rhfemPerson) tr.style.background = 'var(--accent-soft)';
+        tr.innerHTML = `<td class="item-cell-mono">${i + 1}</td>
+          <td class="rf-name"><b>${esc(x.name)}</b></td>
+          <td>${dmy(r.target)}</td>
+          <td>${rhfemNextSlot(r)}</td>
+          <td style="white-space:nowrap"><span class="rf-minibar"><span class="${x.h.inH >= RHFEM_MIN_HOURS ? 'full' : ''}" style="width:${pct}%"></span></span>${x.h.inH}/${RHFEM_MIN_HOURS}h${x.h.otH ? ' <small class="sub">+' + x.h.otH + '</small>' : ''}</td>
+          <td>${(() => { const n = rhfemIssues(r).length, sub = r.summary && r.summary.submittedAt;
+            return sub ? '✓' + (n ? ' <small class="sub">' + n + ' row' + (n > 1 ? 's' : '') + '</small>' : '')
+              : n ? '<small class="sub">' + n + ' row' + (n > 1 ? 's' : '') + ', draft</small>' : '—'; })()}</td>
+          <td class="rf-wrap" title="${esc(r.needSlotNote || '')}">${r.needSlot ? '⚠ Yes' + (r.needSlotNote ? ' <small class="sub">(' + esc(r.needSlotNote) + ')</small>' : '') : '—'}</td>
+          <td class="rf-wrap">${rhfemPill(x.st)}${isAdmin() ? ` <button type="button" class="rf-na" title="${x.st === 'na' ? 'Admin: include this person in the rollout again' : 'Admin: mark as not part of this rollout'}">${x.st === 'na' ? '↺' : 'N/A'}</button>` : ''}</td>
+          <td class="item-cell-mono">${r.updatedAt ? nowStr(new Date(r.updatedAt).getTime()) : '—'}</td>`;
+        const naBtn = tr.querySelector('.rf-na');
+        if (naBtn) naBtn.onclick = () => {
+          if (!isAdmin()) return;
+          const rec = rhfemRec(x.name, true);
+          if (!rec.excluded && !confirm('Mark ' + x.name + ' as not part of this RHfem rollout (N/A)?')) return;
+          rec.excluded = !rec.excluded; rhfemTouch(rec);
+          toast(x.name + (rec.excluded ? ' marked N/A.' : ' included in the rollout again.'));
+        };
+        body.append(tr);
+      });
+
+      // ---- feedback ----
+      // one row per reported issue, newest first (empty rows that were never filled in are skipped)
+      const fbAll = rhfemFeedback(rows);
+      const fbTabs = rfEl('rfFbTabs'); fbTabs.innerHTML = '';
+      [['all', 'All', fbAll.length]].concat(Object.keys(RF_ISS_TYPES).map(k => [k, RF_ISS_TYPES[k], fbAll.filter(f => f.it.type === k).length]))
+        .forEach(([key, label, n]) => {
+          if (key !== 'all' && !n && rhfemFbFilter !== key) return;
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = 'item-tab' + (rhfemFbFilter === key ? ' active' : '');
+          b.textContent = label + ' ' + n;
+          b.onclick = () => { rhfemFbFilter = key; renderRhfem(); };
+          fbTabs.append(b);
+        });
+      const fb = fbAll.filter(f => rhfemFbFilter === 'all' || f.it.type === rhfemFbFilter);
+      rfEl('rfFbSub').textContent = fbAll.length
+        ? `${fbAll.length} issue${fbAll.length > 1 ? 's' : ''} from ${new Set(fbAll.map(f => f.name)).size} people — input for updating RHfem.`
+        : 'Every issue reported by the team — input for updating RHfem.';
+      const fbBody = rfEl('rfFeedbackBody'); fbBody.innerHTML = '';
+      if (!fb.length) fbBody.innerHTML = '<tr><td colspan="7" class="empty">No issues reported yet.</td></tr>';
+      fb.forEach((f, i) => {
+        const nShots = rhfemRowShots(f.r, f.it.id).length, sub = f.r.summary && f.r.summary.submittedAt;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="item-cell-mono">${i + 1}</td><td class="rf-name"><b>${esc(f.name)}</b>${sub ? '' : '<br><small class="sub">draft</small>'}</td>
+          <td>${RF_ISS_TYPES[f.it.type] || '—'}</td>
+          <td class="rf-text">${esc(f.it.content || '—')}</td><td class="rf-text">${esc(f.it.issue || '—')}</td>
+          <td>${nShots ? `<button type="button" class="rf-shot-btn">📷 ${nShots}</button>` : '—'}</td>
+          <td class="item-cell-mono">${f.it.at ? nowStr(new Date(f.it.at).getTime()) : '—'}</td>`;
+        const shotBtn = tr.querySelector('.rf-shot-btn');
+        if (shotBtn) shotBtn.onclick = () => rhfemOpenShots(f.name, f.it.id);
+        fbBody.append(tr);
+      });
+    }
+
+    function renderDashRhfem() {
+      const box = document.getElementById('dashRhfem'); if (!box) return;
+      if (rhfemDaysLeft() < -30) { box.innerHTML = ''; return; } // hide a month after the deadline
+      const rows = rhfemRows(), c = rhfemCounts(rows);
+      const me = ME ? rows.find(x => x.name === ME.name) : null;
+      const pills = RHFEM_ST_ORDER.filter(k => k !== 'na' && c[k])
+        .map(k => `<span class="pill ${RHFEM_ST[k].cls}">${RHFEM_ST[k].icon} ${RHFEM_ST[k].label} ${c[k]}</span>`).join('');
+      let mine = '';
+      if (me && me.st !== 'na') {
+        mine = `<div style="margin-top:8px">Your status: ${rhfemPill(me.st)} · <b>${me.h.inH}/${RHFEM_MIN_HOURS} h</b>${me.r && me.r.target ? ' · target ' + dmy(me.r.target) : ''}</div>`;
+        if (me.st === 'none') mine += `<div class="warn-name">You haven't registered your RHfem completion date yet.</div>`;
+        else if (me.st === 'summary') mine += `<div class="warn-name">12 h done — please submit your test summary.</div>`;
+        else if (me.st === 'overdue') mine += `<div class="warn-name">Your RHfem test is past its target date.</div>`;
+      }
+      box.innerHTML = `<div class="card">
+        <div class="grp-title" style="margin-top:0">🧪 RHfem test — due 13/12 · ${rhfemCountdownText()}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${pills}</div>${mine}
+        <button type="button" class="btn ghost small" style="margin-top:10px" id="dashRhfemGo">Open RHfem test →</button></div>`;
+      box.querySelector('#dashRhfemGo').onclick = () => document.querySelector('.tab[data-tab="rhfem"]').click();
+    }
+
+    rfEl('rfTargetSave').onclick = () => {
+      const v = rfEl('rfTarget').value;
+      if (!v) { toast('Pick a completion date first.'); return; }
+      if (v > RHFEM_DEADLINE) { toast('The completion date must be on or before 13/12.'); return; }
+      const r = rhfemEditable(); if (!r) return;
+      r.target = v; rhfemTouch(r); toast('Completion date saved: ' + dmy(v) + '.');
+    };
+    rfEl('rfPlanAdd').onclick = () => {
+      const date = rfEl('rfPlanDate').value, sess = rfEl('rfPlanSess').value;
+      if (!date) { toast('Pick a date for the test slot.'); return; }
+      if (date > RHFEM_DEADLINE) { toast('Test slots must be on or before 13/12.'); return; }
+      const r = rhfemEditable(); if (!r) return;
+      if (r.plan.some(p => p.date === date && p.sess === sess)) { toast('That slot is already planned.'); return; }
+      r.plan.push({ id: Date.now(), date, sess }); rhfemTouch(r);
+    };
+    rfEl('rfNeedSlot').addEventListener('change', e => {
+      const r = rhfemEditable(); if (!r) { e.target.checked = !e.target.checked; return; }
+      r.needSlot = e.target.checked; if (!r.needSlot) { r.needSlotNote = ''; rfEl('rfNeedSlotNote').value = ''; }
+      rhfemTouch(r);
+      if (r.needSlot) rfEl('rfNeedSlotNote').focus();
+    });
+    const saveNeedSlotNote = () => {
+      const r = rhfemRec(rhfemPerson, false);
+      if (!rhfemCanEdit() || !r || r.needSlotNote === rfEl('rfNeedSlotNote').value.trim()) return;
+      r.needSlotNote = rfEl('rfNeedSlotNote').value.trim(); rhfemTouch(r); toast('Note saved.');
+    };
+    rfEl('rfNeedSlotNote').addEventListener('change', saveNeedSlotNote);
+    rfEl('rfNeedSlotNote').addEventListener('keydown', e => { if (e.key === 'Enter') saveNeedSlotNote(); });
+    rfEl('rfSesAdd').onclick = () => {
+      const date = rfEl('rfSesDate').value, hours = Number(rfEl('rfSesHours').value);
+      const scope = rfEl('rfSesScope').value.trim();
+      if (!date) { toast('Pick the date you tested.'); return; }
+      if (date > ymd()) { toast("You can't log a session in the future."); return; }
+      if (!(hours > 0) || hours > 12) { toast('Hours must be between 0.5 and 12.'); return; }
+      if (!scope) { toast('Enter the model / project you tested on.'); return; }
+      const r = rhfemEditable(); if (!r) return;
+      r.sessions.push({
+        id: 's-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), date, hours: Math.round(hours * 10) / 10,
+        ot: rfEl('rfSesOt').checked, scope, note: rfEl('rfSesNote').value.trim(), at: new Date().toISOString()
+      });
+      rhfemTouch(r);
+      rfEl('rfSesNote').value = ''; rfEl('rfSesOt').checked = false;
+      const h = rhfemHours(r).inH;
+      toast(h >= RHFEM_MIN_HOURS ? '🎉 ' + h + ' h logged — 12 h reached! Remember to submit your summary.' : 'Logged. ' + h + ' / ' + RHFEM_MIN_HOURS + ' h so far.');
+    };
+    rfEl('rfSumSave').onclick = () => {
+      const r = rhfemEditable(); if (!r) return;
+      rhfemFlushIssueInputs(r);
+      if (!rhfemIssues(r).some(rhfemIssueFilled)) { toast('Add at least one row (content or issue) before submitting.'); return; }
+      r.summary = { submittedAt: new Date().toISOString() };
+      rhfemTouch(r); toast('Summary submitted — thank you! You can keep adding rows later.');
+    };
+
+    /* ---------- test summary: one row per issue ----------
+       r.issues = [{id, type, content, issue, at}]; screenshots of a row are r.shots entries with .issue = row id. */
+    const RF_ISS_TYPES = { bug: '🐞 Error / bug', slow: '🐢 Slow', missing: '🧩 Missing feature', note: '📝 Note / result' };
+    let rfIssKey = '', rfActiveIssue = null, rfShotTarget = null, rfFocusIssue = null, rhfemFbFilter = 'all';
+    function rhfemIssues(r) { return (r && Array.isArray(r.issues)) ? r.issues : []; }
+    function rhfemRowShots(r, id) { return ((r && r.shots) || []).filter(s => s.issue === id); }
+    function rhfemIssueFilled(it) { return !!((it.content || '').trim() || (it.issue || '').trim()); }
+    function rhfemFeedback(rows) {
+      const out = [];
+      rows.forEach(x => rhfemIssues(x.r).forEach(it => {
+        if (rhfemIssueFilled(it) || rhfemRowShots(x.r, it.id).length) out.push({ name: x.name, r: x.r, it });
+      }));
+      return out.sort((a, b) => (b.it.at || '').localeCompare(a.it.at || ''));
+    }
+    // copy what is typed in the table into the record (typing is kept in memory; saved on blur)
+    function rhfemFlushIssueInputs(rec) {
+      rfEl('rfIssBody').querySelectorAll('tr[data-id]').forEach(tr => {
+        const it = rhfemIssues(rec).find(x => x.id === tr.dataset.id); if (!it) return;
+        it.content = tr.querySelector('.rf-iss-content').value;
+        it.issue = tr.querySelector('.rf-iss-issue').value;
+      });
+    }
+    function rhfemAddIssue() {
+      const rec = rhfemEditable(); if (!rec) return null;
+      rhfemFlushIssueInputs(rec);
+      if (!Array.isArray(rec.issues)) rec.issues = [];
+      const it = { id: 'iss-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), type: 'bug', content: '', issue: '', at: new Date().toISOString() };
+      rec.issues.push(it);
+      rfActiveIssue = rfFocusIssue = it.id;
+      rhfemTouch(rec);
+      return it.id;
+    }
+    function rhfemSetActive(id) {
+      rfActiveIssue = id;
+      rfEl('rfIssBody').querySelectorAll('tr[data-id]').forEach(tr => tr.classList.toggle('active', tr.dataset.id === id));
+    }
+    function rhfemRenderIssues(r, canEdit) {
+      const list = rhfemIssues(r);
+      const key = (canEdit ? 'e|' : 'r|') + list.map(it => it.id + ':' + rhfemRowShots(r, it.id).map(s => s.id).join('.')).join(',');
+      if (key === rfIssKey) return;                     // unchanged — don't rebuild (keeps typing and focus intact)
+      rfIssKey = key;
+      const body = rfEl('rfIssBody'); body.innerHTML = '';
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="6" class="empty">No rows yet.${canEdit ? ' Press “＋ Add row”, or just paste a screenshot (Ctrl+V) to start one.' : ''}</td></tr>`;
+        return;
+      }
+      if (!list.some(it => it.id === rfActiveIssue)) rfActiveIssue = null;
+      const dis = canEdit ? '' : 'disabled';
+      list.forEach((it, i) => {
+        const shots = rhfemRowShots(r, it.id);
+        const tr = document.createElement('tr'); tr.dataset.id = it.id;
+        if (it.id === rfActiveIssue) tr.classList.add('active');
+        tr.innerHTML = `<td class="item-cell-mono">${i + 1}</td>
+          <td><select class="rf-iss-type" ${dis}>${Object.keys(RF_ISS_TYPES).map(k => `<option value="${k}"${it.type === k ? ' selected' : ''}>${RF_ISS_TYPES[k]}</option>`).join('')}</select></td>
+          <td><textarea class="rf-iss-content" rows="2" placeholder="e.g. Run analysis — Tower B model" ${dis}>${esc(it.content || '')}</textarea></td>
+          <td><textarea class="rf-iss-issue" rows="2" placeholder="e.g. Takes 5 min (ETABS 1 min) / error message …" ${dis}>${esc(it.issue || '')}</textarea></td>
+          <td class="rf-iss-shots"><div class="rf-thumbs"></div>${canEdit && shots.length < RF_MAX_ROW_SHOTS ? '<button type="button" class="rf-add-img">＋ Image</button>' : (!shots.length ? '<span class="sub">—</span>' : '')}</td>
+          <td>${canEdit ? '<button type="button" class="rf-del" title="Delete this row">✕</button>' : ''}</td>`;
+        const thumbs = tr.querySelector('.rf-thumbs');
+        shots.forEach(s => {
+          const d = document.createElement('div'); d.className = 'rf-thumb';
+          d.innerHTML = `<img alt="…" title="Click to enlarge">${canEdit ? '<button type="button" title="Delete image">✕</button>' : ''}`;
+          const img = d.querySelector('img');
+          rfShotLoad(s.id).then(src => { if (src) img.src = src; else img.alt = 'n/a'; });
+          img.onclick = () => rhfemOpenShots(rhfemPerson, it.id);
+          const del = d.querySelector('button');
+          if (del) del.onclick = async () => {
+            if (!confirm('Delete this image?')) return;
+            const rec = rhfemEditable(); if (!rec) return;
+            try { await rfShotDel(s.id); } catch (e) { console.error('shot delete', e); }
+            const fresh = rhfemRec(rec.name, true);
+            rhfemFlushIssueInputs(fresh);
+            fresh.shots = (fresh.shots || []).filter(x => x.id !== s.id); rhfemTouch(fresh);
+          };
+          thumbs.append(d);
+        });
+        tr.addEventListener('focusin', () => rhfemSetActive(it.id));
+        tr.addEventListener('mousedown', () => rhfemSetActive(it.id));
+        if (canEdit) {
+          const field = (sel, prop) => {
+            const el = tr.querySelector(sel);
+            el.addEventListener('input', () => {        // keep in memory so a rebuild or another save doesn't lose it
+              const x = rhfemIssues(rhfemRec(rhfemPerson, false)).find(y => y.id === it.id); if (x) x[prop] = el.value;
+            });
+            el.addEventListener('change', () => {
+              const rec = rhfemEditable(); if (!rec) return;
+              const x = rhfemIssues(rec).find(y => y.id === it.id); if (!x) return;
+              x[prop] = prop === 'type' ? el.value : el.value.trim(); rhfemTouch(rec);
+            });
+          };
+          field('.rf-iss-type', 'type'); field('.rf-iss-content', 'content'); field('.rf-iss-issue', 'issue');
+          const add = tr.querySelector('.rf-add-img');
+          if (add) add.onclick = () => { rfShotTarget = it.id; rfEl('rfShotInput').click(); };
+          tr.addEventListener('dragover', e => { e.preventDefault(); tr.classList.add('over'); });
+          tr.addEventListener('dragleave', e => { if (!tr.contains(e.relatedTarget)) tr.classList.remove('over'); });
+          tr.addEventListener('drop', e => { e.preventDefault(); tr.classList.remove('over'); rhfemAddShots(e.dataTransfer.files, it.id); });
+          tr.querySelector('.rf-del').onclick = async () => {
+            const rec = rhfemEditable(); if (!rec) return;
+            const n = rhfemRowShots(rec, it.id).length;
+            if (!confirm('Delete row #' + (i + 1) + (n ? ' and its ' + n + ' image(s)' : '') + '?')) return;
+            for (const s of rhfemRowShots(rec, it.id)) { try { await rfShotDel(s.id); } catch (e) { console.error('shot delete', e); } }
+            const fresh = rhfemRec(rec.name, true);
+            rhfemFlushIssueInputs(fresh);
+            fresh.issues = rhfemIssues(fresh).filter(x => x.id !== it.id);
+            fresh.shots = (fresh.shots || []).filter(x => x.issue !== it.id);
+            rhfemTouch(fresh);
+          };
+        }
+        body.append(tr);
+      });
+      if (rfFocusIssue) {
+        const tr = body.querySelector(`tr[data-id="${rfFocusIssue}"]`);
+        if (tr) tr.querySelector('.rf-iss-content').focus();
+        rfFocusIssue = null;
+      }
+    }
+    rfEl('rfIssAdd').onclick = () => rhfemAddIssue();
+
+    /* ---------- screenshots ----------
+       The whole app state is ONE Firestore document (1 MB cap), so images can't live there.
+       Each screenshot is its own document in the 'rhfemShots' collection (compressed JPEG data URL,
+       kept well under 1 MB); db.rhfem[].shots only holds the metadata {id, issue, caption, createdAt}. */
+    const RF_MAX_SHOTS = 30, RF_MAX_ROW_SHOTS = 6;   // per person / per issue row
+    const RF_SHOTS_LS = 'licmgr_rhfem_shots';      // localStorage stand-in when Firestore isn't configured
+    const fsShotsRef = USE_FIRESTORE ? firebase.firestore().collection('rhfemShots') : null;
+    const rfShotCache = {}, rfShotLoading = {};
+    function rfShotsLocal() { try { return JSON.parse(localStorage.getItem(RF_SHOTS_LS)) || {}; } catch (e) { return {}; } }
+    async function rfShotPut(doc) {
+      if (fsShotsRef) return fsShotsRef.doc(doc.id).set(doc);
+      const m = rfShotsLocal(); m[doc.id] = doc; localStorage.setItem(RF_SHOTS_LS, JSON.stringify(m));
+    }
+    async function rfShotDel(id) {
+      delete rfShotCache[id];
+      if (fsShotsRef) return fsShotsRef.doc(id).delete();
+      const m = rfShotsLocal(); delete m[id]; localStorage.setItem(RF_SHOTS_LS, JSON.stringify(m));
+    }
+    function rfShotLoad(id) {
+      if (rfShotCache[id]) return Promise.resolve(rfShotCache[id]);
+      if (!rfShotLoading[id]) {
+        rfShotLoading[id] = (async () => {
+          let doc = null;
+          if (fsShotsRef) { const snap = await fsShotsRef.doc(id).get(); doc = snap.exists ? snap.data() : null; }
+          else doc = rfShotsLocal()[id] || null;
+          if (doc && doc.dataUrl) rfShotCache[id] = doc.dataUrl;
+          return rfShotCache[id] || '';
+        })().catch(e => { console.error('shot load', e); return ''; })
+          .finally(() => { delete rfShotLoading[id]; });
+      }
+      return rfShotLoading[id];
+    }
+    // shrink to max 1600px and re-encode as JPEG until it is comfortably below Firestore's 1 MB document limit
+    function rfCompress(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth, h = img.naturalHeight, q = 0.82, data = '';
+          const max = 1600;
+          if (Math.max(w, h) > max) { const k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+          const c = document.createElement('canvas');
+          for (let i = 0; i < 8; i++) {
+            c.width = w; c.height = h;
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+            data = c.toDataURL('image/jpeg', q);
+            if (data.length < 600000) break;
+            if (q > 0.55) q -= 0.12; else { w = Math.round(w * 0.8); h = Math.round(h * 0.8); }
+          }
+          if (data.length >= 900000) reject(new Error('image too large')); else resolve({ dataUrl: data, w, h });
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('not a readable image')); };
+        img.src = url;
+      });
+    }
+    // attach images to an issue row: the given one, else the selected row, else the last row, else a new row
+    async function rhfemAddShots(files, issueId) {
+      if (!rhfemEditable()) return;
+      const images = Array.from(files || []).filter(f => /^image\//.test(f.type));
+      if (!images.length) { toast('Only image files can be attached.'); return; }
+      const owner = rhfemPerson;
+      let r = rhfemRec(owner, true);
+      const list = rhfemIssues(r);
+      let target = [issueId, rfActiveIssue].find(id => id && list.some(it => it.id === id))
+        || (list.length ? list[list.length - 1].id : rhfemAddIssue());
+      if (!target) return;
+      r = rhfemRec(owner, true);
+      const room = Math.min(RF_MAX_SHOTS - (r.shots || []).length, RF_MAX_ROW_SHOTS - rhfemRowShots(r, target).length);
+      if (room <= 0) { toast('Max ' + RF_MAX_ROW_SHOTS + ' images per row (' + RF_MAX_SHOTS + ' in total) — delete one or use another row.'); return; }
+      if (images.length > room) toast('Only the first ' + room + ' image(s) will be added.');
+      const rowNo = rhfemIssues(r).findIndex(it => it.id === target) + 1;
+      toast('⏳ Uploading to row #' + rowNo + '…');
+      let added = 0;
+      for (const f of images.slice(0, room)) {
+        try {
+          const c = await rfCompress(f);
+          const id = 'shot-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+          const createdAt = new Date().toISOString();
+          await rfShotPut({ id, owner, issue: target, dataUrl: c.dataUrl, w: c.w, h: c.h, createdAt, createdBy: ME.name });
+          rfShotCache[id] = c.dataUrl;
+          const rec = rhfemRec(owner, true);           // re-read: db may have been replaced by a realtime update meanwhile
+          if (!Array.isArray(rec.shots)) rec.shots = [];
+          rec.shots.push({ id, issue: target, caption: '', createdAt });
+          added++;
+        } catch (e) {
+          console.error('shot upload', e);
+          const denied = e && (e.code === 'permission-denied' || /permission/i.test(e.message || ''));
+          toast(denied ? '⚠ Upload blocked — the Firestore rules for screenshots (rhfemShots) are not published yet.'
+            : '⚠ Could not add "' + f.name + '" (' + (e.message || 'error') + ').');
+        }
+      }
+      if (added) {
+        const rec = rhfemRec(owner, true);
+        rhfemFlushIssueInputs(rec);
+        rfActiveIssue = target;
+        rhfemTouch(rec); toast('📷 ' + added + ' image(s) added to row #' + rowNo + '.');
+      }
+    }
+    // lightbox: every image of one row (issueId) or of a whole person
+    function rhfemOpenShots(name, issueId) {
+      const r = rhfemRec(name, false), list = rhfemIssues(r);
+      const shots = ((r && r.shots) || []).filter(s => !issueId || s.issue === issueId);
+      const it = issueId && list.find(x => x.id === issueId);
+      rfEl('rfShotTitle').textContent = '📷 ' + name + (it ? ' — row #' + (list.indexOf(it) + 1) : '') + ' · ' + shots.length + ' image' + (shots.length === 1 ? '' : 's');
+      const view = rfEl('rfShotView');
+      view.innerHTML = it ? `<div class="card" style="margin:0 0 14px;padding:10px 14px"><b>${RF_ISS_TYPES[it.type] || ''}</b>
+        <div class="rf-text" style="white-space:pre-wrap;margin-top:4px"><b>Content:</b> ${esc(it.content || '—')}</div>
+        <div style="white-space:pre-wrap;margin-top:2px"><b>Issue:</b> ${esc(it.issue || '—')}</div></div>` : '';
+      if (!shots.length) view.innerHTML += '<div class="empty">No screenshots.</div>';
+      shots.forEach((s, i) => {
+        const row = list.find(x => x.id === s.issue);
+        const label = !it && row ? 'Row #' + (list.indexOf(row) + 1) + ' — ' + (row.content || row.issue || '') : (s.caption || '');
+        const div = document.createElement('div'); div.className = 'rf-shot-full';
+        div.innerHTML = `<div class="sub" style="margin-bottom:4px"><b>#${i + 1}</b> ${esc(label)} · ${nowStr(new Date(s.createdAt).getTime())}</div><img alt="Loading…">`;
+        const img = div.querySelector('img');
+        rfShotLoad(s.id).then(src => { if (src) img.src = src; else img.alt = 'Image unavailable'; });
+        view.append(div);
+      });
+      rfEl('rfShotBg').classList.add('show');
+    }
+    rfEl('rfShotClose').onclick = () => rfEl('rfShotBg').classList.remove('show');
+    rfEl('rfShotBg').onclick = e => { if (e.target === rfEl('rfShotBg')) rfEl('rfShotBg').classList.remove('show'); };
+    rfEl('rfShotInput').addEventListener('change', () => {
+      rhfemAddShots(rfEl('rfShotInput').files, rfShotTarget); rfShotTarget = null; rfEl('rfShotInput').value = '';
+    });
+    // Ctrl+V anywhere on the RHfem tab attaches a copied screenshot to the selected row (text pastes are left alone)
+    document.addEventListener('paste', e => {
+      if (rfEl('pane-rhfem').style.display === 'none' || !ME) return;
+      const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
+      if (!files.length) return;
+      e.preventDefault(); rhfemAddShots(files);
+    });
+    rfEl('rfExport').onclick = () => {
+      const rows = rhfemRows();
+      const overview = rows.map((x, i) => {
+        const r = x.r || {};
+        return {
+          '#': i + 1, Name: x.name, Status: RHFEM_ST[x.st].label, 'Target date': r.target || '',
+          'Planned slots': rhfemSortedPlan(r).map(p => p.date + ' ' + dSess(p.sess)).join('; '),
+          'Office hours': x.h.inH, 'Outside-hours hours': x.h.otH, 'Sessions logged': (r.sessions || []).length,
+          'Summary submitted': r.summary && r.summary.submittedAt ? r.summary.submittedAt.slice(0, 10) : '',
+          'Need dedicated slot': r.needSlot ? 'Yes' : '', 'Slot note': r.needSlotNote || '',
+          'Issue rows': rhfemIssues(r).length, Screenshots: (r.shots || []).length,
+          'Updated at': r.updatedAt || '', 'Updated by': r.updatedBy || ''
+        };
+      });
+      const log = [];
+      rows.forEach(x => ((x.r && x.r.sessions) || []).forEach(s => log.push({
+        Name: x.name, Date: s.date, Hours: s.hours, 'Outside office hours': s.ot ? 'Yes' : '',
+        'Model / project': s.scope || '', 'What was tested': s.note || '', 'Logged at': s.at || ''
+      })));
+      const feedback = rhfemFeedback(rows).reverse().map(f => ({
+        Name: f.name, Type: (RF_ISS_TYPES[f.it.type] || '').replace(/^\S+\s/, ''), Content: f.it.content || '',
+        'Issue / observation': f.it.issue || '', Screenshots: rhfemRowShots(f.r, f.it.id).length,
+        'Added at': f.it.at || '', 'Summary submitted': f.r.summary && f.r.summary.submittedAt ? 'Yes' : 'Draft'
+      }));
+      const wb = XLSX.utils.book_new();
+      const add = (data, name, widths) => {
+        const ws = XLSX.utils.json_to_sheet(data.length ? data : [{ '(empty)': '' }]);
+        ws['!cols'] = widths.map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, name);
+      };
+      add(overview, 'Overview', [5, 28, 22, 12, 34, 12, 14, 10, 14, 12, 30, 10, 12, 22, 24]);
+      add(log, 'Test log', [28, 12, 7, 12, 36, 40, 22]);
+      add(feedback, 'Issues', [28, 16, 45, 55, 11, 22, 16]);
+      XLSX.writeFile(wb, 'rhfem-test-' + ymd() + '.xlsx');
+    };
+
     function renderAll() {
-      [renderDash, renderQueue, renderReport, renderWeek, renderBacklog, renderTraining, renderTracking, renderUsers].forEach(fn => {
+      [renderDash, renderQueue, renderReport, renderWeek, renderBacklog, renderTraining, renderTracking, renderRhfem, renderUsers].forEach(fn => {
         try { fn(); } catch (e) { console.error(fn.name, e); }
       });
     }
