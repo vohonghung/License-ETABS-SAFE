@@ -1,0 +1,12 @@
+# Vercel CLI link (per-machine)
+.vercel
+
+# Local reference / scratch files - not part of the site
+*.zip
+*.pdf
+*.xlsx
+*.download
+saved_resource.html
+index etabs.html
+
+.vercel

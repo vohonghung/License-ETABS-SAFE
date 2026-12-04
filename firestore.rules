@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // App này có hệ thống đăng nhập riêng (mã máy + mật khẩu), không dùng Firebase Auth,
+    // nên không thể ràng buộc rule theo request.auth. Rule ở đây chỉ giới hạn đúng 1 document
+    // mà app dùng — ai có API key của project vẫn đọc/ghi được document này, đúng mức tin cậy
+    // đã áp dụng khi còn dùng Google Apps Script (không có kiểm soát truy cập ở tầng server).
+    match /licmgr/state {
+      allow read, write: if true;
+    }
+    // Implementation Tracking (tab Optimization & Training): 1 document / backlog item,
+    // kèm sub-collection "updates" (activity timeline). Cùng mức tin cậy như trên.
+    match /implementationTracking/{itemId} {
+      allow read, write: if true;
+      match /updates/{updateId} {
+        allow read, write: if true;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
