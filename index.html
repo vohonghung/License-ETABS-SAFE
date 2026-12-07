@@ -1288,7 +1288,7 @@
 
     .rf-ov-row {
       display: grid;
-      grid-template-columns: 150px 1fr 190px;
+      grid-template-columns: 150px 1fr 300px;
       align-items: center;
       gap: 12px
     }
@@ -4689,6 +4689,7 @@
       return {
         totalDays, usedDays, needH, doneH: Math.round(doneH * 10) / 10,
         tested: rows.filter(x => x.st !== 'na' && x.h.inH > 0).length,
+        reg: rows.filter(x => x.st !== 'na' && x.r && x.r.target).length, // registered = saved a completion date
         workPct: needH ? doneH / needH * 100 : 0, timePct: usedDays / totalDays * 100
       };
     }
@@ -4711,6 +4712,9 @@
         <div class="rf-ov-row"><b>🧪 Team work done</b>
           <div class="rf-ov-bar" title="Time marker: ${t}%"><span class="${cls}" style="width:${Math.min(100, o.workPct)}%"></span><i style="left:calc(${Math.min(100, o.timePct)}% - 1px)"></i></div>
           <div class="rf-ov-val"><b>${w}%</b> · ${o.doneH} / ${o.needH} h</div></div>
+        <div class="rf-ov-row"><b>📝 Registered</b>
+          <div class="rf-ov-bar" style="display:flex"><span class="good" style="width:${inScope ? o.reg / inScope * 100 : 0}%;border-radius:0"></span><span class="bad" style="width:${inScope ? (inScope - o.reg) / inScope * 100 : 0}%;border-radius:0;opacity:.35"></span></div>
+          <div class="rf-ov-val"><b>${o.reg}</b> registered (${o.reg * RHFEM_MIN_HOURS} h) · <b>${inScope - o.reg}</b> not yet (${(inScope - o.reg) * RHFEM_MIN_HOURS} h)</div></div>
         <div class="rf-ov-row"><b>👥 People tested</b>
           <div class="rf-ov-bar"><span class="${cls}" style="width:${inScope ? o.tested / inScope * 100 : 0}%"></span></div>
           <div class="rf-ov-val"><b>${o.tested} / ${inScope}</b> have logged hours</div></div>
