@@ -4465,7 +4465,8 @@
     const RHFEM_MIN_HOURS = 12;
     // not part of the RHfem rollout by default (shown as N/A, left out of the team totals); an admin can still bring one in
     const RHFEM_NOT_IN = ["ĐẶNG HOÀNG TÙNG", "HUỲNH NGUYỄN PHƯƠNG NGỌC", "LÊ THỊ HẠNH THƯ", "NGUYỄN TRƯỜNG THỌ",
-      "LÊ THỊ MỸ HOA", "NGUYỄN HỮU THOẠI", "PHẠM ĐỨC TÀI", "PHAN THỊ BÍCH PHƯƠNG", "TRẦN MỸ PHƯƠNG", "TRẦN QUANG LÂM"];
+      "LÊ THỊ MỸ HOA", "NGUYỄN HỮU THOẠI", "PHẠM ĐỨC TÀI", "PHAN THỊ BÍCH PHƯƠNG", "TRẦN MỸ PHƯƠNG", "TRẦN QUANG LÂM",
+      "TẠ THỊ THU HÀ"];
     const RHFEM_ST = {
       none: { icon: '⚪', label: 'Not registered', cls: 'tr-not-started' },
       reg: { icon: '📝', label: 'Registered', cls: 'st-todo' },
@@ -4512,7 +4513,9 @@
     }
     function rhfemPill(st) { const s = RHFEM_ST[st]; return `<span class="pill ${s.cls}">${s.icon} ${s.label}</span>`; }
     function rhfemRows() {
-      return allEmployees().map(name => { const r = rhfemRec(name, false); return { name, r, st: rhfemStatus(r, name), h: rhfemHours(r) }; });
+      // people outside the test list (N/A) are left out entirely: not in the table, tabs, totals or export
+      return allEmployees().map(name => { const r = rhfemRec(name, false); return { name, r, st: rhfemStatus(r, name), h: rhfemHours(r) }; })
+        .filter(x => x.st !== 'na');
     }
     function rhfemCounts(rows) {
       const c = {}; RHFEM_ST_ORDER.forEach(k => c[k] = 0); rows.forEach(x => c[x.st]++); return c;
