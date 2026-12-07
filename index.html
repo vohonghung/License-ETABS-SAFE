@@ -5047,6 +5047,10 @@
       if (rfEl('pane-rhfem').style.display === 'none' || !ME) return;
       const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
       if (!files.length) return;
+      // text copied from Word/Excel/Outlook also carries a picture of itself on the clipboard:
+      // if there is any text, paste the text normally; only a pure image (screenshot) becomes a shot
+      const text = e.clipboardData.getData('text/plain');
+      if (text && text.trim()) return;
       e.preventDefault(); rhfemAddShots(files);
     });
     rfEl('rfExport').onclick = () => {
