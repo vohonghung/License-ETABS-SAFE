@@ -2062,6 +2062,21 @@
         </div>
       </div>
 
+      <div class="card" id="rfAdminIssCard" style="display:none">
+        <div class="recon-head">
+          <div>
+            <h2 style="margin:0">🛡️ Issues per person <span class="pill tr-not-started">admin only</span></h2>
+            <p class="sub" style="margin:2px 0 0" id="rfAdminIssSub"></p>
+          </div>
+        </div>
+        <div class="item-table-wrap">
+          <table class="item-table rf-table">
+            <thead id="rfAdminIssHead"></thead>
+            <tbody id="rfAdminIssBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card">
         <div class="recon-head">
           <div>
@@ -4647,6 +4662,7 @@
       // ---- feedback ----
       // one row per reported issue, newest first (empty rows that were never filled in are skipped)
       const fbAll = rhfemFeedback(rows);
+      rhfemRenderAdminIssues(rows, fbAll);
       const fbTabs = rfEl('rfFbTabs'); fbTabs.innerHTML = '';
       [['all', 'All', fbAll.length]].concat(Object.keys(RF_ISS_TYPES).map(k => [k, RF_ISS_TYPES[k], fbAll.filter(f => f.it.type === k).length]))
         .forEach(([key, label, n]) => {
@@ -4674,6 +4690,39 @@
         const shotBtn = tr.querySelector('.rf-shot-btn');
         if (shotBtn) shotBtn.onclick = () => rhfemOpenShots(f.name, f.it.id);
         fbBody.append(tr);
+      });
+    }
+
+    // Admin-only: how many issues each person has reported so far, by type (most first).
+    // N/A people are listed only if they reported something anyway.
+    function rhfemRenderAdminIssues(rows, fbAll) {
+      const card = rfEl('rfAdminIssCard'); if (!card) return;
+      if (!isAdmin()) { card.style.display = 'none'; return; }
+      card.style.display = '';
+      const types = Object.keys(RF_ISS_TYPES);
+      const per = rows.map(x => {
+        const mine = fbAll.filter(f => f.name === x.name);
+        const byType = {}; types.forEach(k => byType[k] = mine.filter(f => f.it.type === k).length);
+        const other = mine.length - types.reduce((a, k) => a + byType[k], 0);
+        return { x, n: mine.length, byType, other, shots: ((x.r && x.r.shots) || []).length };
+      }).filter(p => p.x.st !== 'na' || p.n)
+        .sort((a, b) => b.n - a.n || a.x.name.localeCompare(b.x.name));
+      const withIss = per.filter(p => p.n).length;
+      rfEl('rfAdminIssSub').textContent = `${fbAll.length} issue${fbAll.length === 1 ? '' : 's'} in total · ${withIss} of ${per.length} people have reported at least one.`;
+      rfEl('rfAdminIssHead').innerHTML = `<tr><th>#</th><th>Name</th><th class="num">Total</th>`
+        + types.map(k => `<th class="num">${RF_ISS_TYPES[k]}</th>`).join('')
+        + `<th class="num">Untyped</th><th class="num">📷</th><th>Hours</th><th>Status</th></tr>`;
+      const body = rfEl('rfAdminIssBody'); body.innerHTML = '';
+      if (!per.length) body.innerHTML = `<tr><td colspan="${types.length + 7}" class="empty">Nobody in scope.</td></tr>`;
+      per.forEach((p, i) => {
+        const tr = document.createElement('tr');
+        if (!p.n) tr.style.opacity = '.6';
+        tr.innerHTML = `<td class="item-cell-mono">${i + 1}</td><td class="rf-name"><b>${esc(p.x.name)}</b></td>
+          <td class="num"><b>${p.n || '—'}</b></td>`
+          + types.map(k => `<td class="num">${p.byType[k] || '—'}</td>`).join('')
+          + `<td class="num">${p.other || '—'}</td><td class="num">${p.shots || '—'}</td>
+          <td>${p.x.h.inH}/${RHFEM_MIN_HOURS}h</td><td class="rf-wrap">${rhfemPill(p.x.st)}</td>`;
+        body.append(tr);
       });
     }
 
