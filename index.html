@@ -4491,9 +4491,9 @@
       const h = rhfemHours(r).inH, submitted = !!(r && r.summary && r.summary.submittedAt);
       if (submitted && h >= RHFEM_MIN_HOURS) return 'done';
       if (ymd() > ((r && r.target) || RHFEM_DEADLINE)) return 'overdue';
-      if (!r || !r.target) return 'none';
-      if (h <= 0) return 'reg';
-      return h < RHFEM_MIN_HOURS ? 'testing' : 'summary';
+      // status follows what was actually done: logged hours count even if no completion date was registered
+      if (h > 0) return h < RHFEM_MIN_HOURS ? 'testing' : 'summary';
+      return r && r.target ? 'reg' : 'none';
     }
     function rhfemPill(st) { const s = RHFEM_ST[st]; return `<span class="pill ${s.cls}">${s.icon} ${s.label}</span>`; }
     function rhfemRows() {
@@ -4598,7 +4598,8 @@
       const rows = rhfemRows(), c = rhfemCounts(rows);
       const inScope = rows.length - c.na;
       const totalH = rows.reduce((a, x) => a + x.h.inH, 0);
-      rfEl('rfTeamSub').textContent = `${c.done} of ${inScope} completed · ${Math.round(totalH * 10) / 10} office hours logged in total.`;
+      const tested = rows.filter(x => x.st !== 'na' && x.h.inH > 0).length;
+      rfEl('rfTeamSub').textContent = `${tested} of ${inScope} have tested (logged hours) · ${c.done} completed · ${Math.round(totalH * 10) / 10} office hours logged in total.`;
       rhfemRenderOverall(rows, inScope);
       const tabs = rfEl('rfTabs'); tabs.innerHTML = '';
       [{ key: 'all', label: 'All', n: rows.length }].concat(RHFEM_ST_ORDER.map(k => ({ key: k, label: RHFEM_ST[k].icon + ' ' + RHFEM_ST[k].label, n: c[k] })))
@@ -4687,6 +4688,7 @@
       const doneH = rows.filter(x => x.st !== 'na').reduce((a, x) => a + Math.min(RHFEM_MIN_HOURS, x.h.inH), 0);
       return {
         totalDays, usedDays, needH, doneH: Math.round(doneH * 10) / 10,
+        tested: rows.filter(x => x.st !== 'na' && x.h.inH > 0).length,
         workPct: needH ? doneH / needH * 100 : 0, timePct: usedDays / totalDays * 100
       };
     }
@@ -4709,6 +4711,9 @@
         <div class="rf-ov-row"><b>🧪 Team work done</b>
           <div class="rf-ov-bar" title="Time marker: ${t}%"><span class="${cls}" style="width:${Math.min(100, o.workPct)}%"></span><i style="left:calc(${Math.min(100, o.timePct)}% - 1px)"></i></div>
           <div class="rf-ov-val"><b>${w}%</b> · ${o.doneH} / ${o.needH} h</div></div>
+        <div class="rf-ov-row"><b>👥 People tested</b>
+          <div class="rf-ov-bar"><span class="${cls}" style="width:${inScope ? o.tested / inScope * 100 : 0}%"></span></div>
+          <div class="rf-ov-val"><b>${o.tested} / ${inScope}</b> have logged hours</div></div>
         <div class="rf-ov-row"><b>⏳ Time used</b>
           <div class="rf-ov-bar"><span class="time" style="width:${o.timePct}%"></span></div>
           <div class="rf-ov-val"><b>${t}%</b> · day ${o.usedDays} / ${o.totalDays} (02/12–13/12)</div></div>
