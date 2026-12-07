@@ -4448,6 +4448,9 @@
     const RHFEM_START = '2026-12-02';    // rollout announced: 02/12 → 13/12 (12 days)
     const RHFEM_DEADLINE = '2026-12-13';
     const RHFEM_MIN_HOURS = 12;
+    // not part of the RHfem rollout by default (shown as N/A, left out of the team totals); an admin can still bring one in
+    const RHFEM_NOT_IN = ["ĐẶNG HOÀNG TÙNG", "HUỲNH NGUYỄN PHƯƠNG NGỌC", "LÊ THỊ HẠNH THƯ", "NGUYỄN TRƯỜNG THỌ",
+      "LÊ THỊ MỸ HOA", "NGUYỄN HỮU THOẠI", "PHẠM ĐỨC TÀI", "PHAN THỊ BÍCH PHƯƠNG", "TRẦN MỸ PHƯƠNG", "TRẦN QUANG LÂM"];
     const RHFEM_ST = {
       none: { icon: '⚪', label: 'Not registered', cls: 'tr-not-started' },
       reg: { icon: '📝', label: 'Registered', cls: 'st-todo' },
@@ -4482,8 +4485,9 @@
       ((r && r.sessions) || []).forEach(s => { const h = Number(s.hours) || 0; if (s.ot) otH += h; else inH += h; });
       return { inH: Math.round(inH * 10) / 10, otH: Math.round(otH * 10) / 10 };
     }
-    function rhfemStatus(r) {
-      if (r && r.excluded) return 'na';
+    function rhfemStatus(r, name) {
+      name = (r && r.name) || name;
+      if (RHFEM_NOT_IN.includes(name) ? !(r && r.optIn) : (r && r.excluded)) return 'na';
       const h = rhfemHours(r).inH, submitted = !!(r && r.summary && r.summary.submittedAt);
       if (submitted && h >= RHFEM_MIN_HOURS) return 'done';
       if (ymd() > ((r && r.target) || RHFEM_DEADLINE)) return 'overdue';
@@ -4493,7 +4497,7 @@
     }
     function rhfemPill(st) { const s = RHFEM_ST[st]; return `<span class="pill ${s.cls}">${s.icon} ${s.label}</span>`; }
     function rhfemRows() {
-      return allEmployees().map(name => { const r = rhfemRec(name, false); return { name, r, st: rhfemStatus(r), h: rhfemHours(r) }; });
+      return allEmployees().map(name => { const r = rhfemRec(name, false); return { name, r, st: rhfemStatus(r, name), h: rhfemHours(r) }; });
     }
     function rhfemCounts(rows) {
       const c = {}; RHFEM_ST_ORDER.forEach(k => c[k] = 0); rows.forEach(x => c[x.st]++); return c;
@@ -4544,7 +4548,7 @@
 
       // ---- the selected person's card ----
       if (rhfemPerson) {
-        const r = rhfemRec(rhfemPerson, false), h = rhfemHours(r), st = rhfemStatus(r);
+        const r = rhfemRec(rhfemPerson, false), h = rhfemHours(r), st = rhfemStatus(r, rhfemPerson);
         const pct = Math.min(100, h.inH / RHFEM_MIN_HOURS * 100);
         rfEl('rfBar').style.width = pct + '%';
         rfEl('rfBar').className = h.inH >= RHFEM_MIN_HOURS ? 'full' : '';
@@ -4629,9 +4633,12 @@
         if (naBtn) naBtn.onclick = () => {
           if (!isAdmin()) return;
           const rec = rhfemRec(x.name, true);
-          if (!rec.excluded && !confirm('Mark ' + x.name + ' as not part of this RHfem rollout (N/A)?')) return;
-          rec.excluded = !rec.excluded; rhfemTouch(rec);
-          toast(x.name + (rec.excluded ? ' marked N/A.' : ' included in the rollout again.'));
+          const out = x.st === 'na';
+          if (!out && !confirm('Mark ' + x.name + ' as not part of this RHfem rollout (N/A)?')) return;
+          // people on the default N/A list are brought in with optIn; everyone else is taken out with excluded
+          if (RHFEM_NOT_IN.includes(x.name)) { rec.optIn = out; rec.excluded = false; } else rec.excluded = !out;
+          rhfemTouch(rec);
+          toast(x.name + (out ? ' included in the rollout again.' : ' marked N/A.'));
         };
         body.append(tr);
       });
