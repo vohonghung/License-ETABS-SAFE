@@ -2438,7 +2438,10 @@
       return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
         .replace(/[đĐ]/g, 'd').toLowerCase();
     }
+    // usernames that differ from the auto-generated one (the password starts at the default 123456)
+    const USERNAME_OVERRIDE = { "NGUYỄN TẤN LỢI": "loint" };
     function usernameOf(fullName) {
+      if (USERNAME_OVERRIDE[String(fullName || '').trim()]) return USERNAME_OVERRIDE[String(fullName || '').trim()];
       const words = String(fullName || '').trim().split(/\s+/).filter(Boolean);
       if (words.length < 2) return toAsciiLower(words[0] || '');
       const family = words[0];
