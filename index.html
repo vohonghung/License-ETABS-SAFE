@@ -1278,6 +1278,77 @@
       background: var(--col-done)
     }
 
+    .rf-overall {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line, rgba(127, 127, 127, .2));
+      display: grid;
+      gap: 10px
+    }
+
+    .rf-ov-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 190px;
+      align-items: center;
+      gap: 12px
+    }
+
+    @media (max-width: 640px) {
+      .rf-ov-row {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .rf-ov-bar {
+      position: relative;
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      overflow: hidden
+    }
+
+    .rf-ov-bar>span {
+      display: block;
+      height: 100%;
+      border-radius: 9px;
+      transition: width .4s var(--ease)
+    }
+
+    .rf-ov-bar>span.good { background: var(--col-done) }
+    .rf-ov-bar>span.warn { background: #e0a100 }
+    .rf-ov-bar>span.bad { background: var(--warn) }
+    .rf-ov-bar>span.time { background: #7a8699 }
+
+    .rf-ov-bar>i {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--text, #333);
+      opacity: .55
+    }
+
+    .rf-ov-val {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    .rf-ov-val b {
+      font-size: 18px
+    }
+
+    .rf-ov-verdict {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-2)
+    }
+
+    .rf-ov-verdict.bad {
+      color: var(--warn);
+      font-weight: 600
+    }
+
     .rf-minibar {
       display: inline-block;
       vertical-align: middle;
@@ -1861,6 +1932,7 @@
           <li><b>Step 3 — Apply on projects</b>, starting with less time-critical ones, then expanding based on results.
           </li>
         </ol>
+        <div class="rf-overall" id="rfOverall"></div>
       </div>
 
       <div class="card" id="rfMyCard">
@@ -4373,6 +4445,7 @@
          issues:[{id,type,content,issue,at}], shots:[{id,issue,caption,createdAt}], summary:{submittedAt},
          needSlot, needSlotNote, excluded, updatedAt, updatedBy }
        Only office-hour sessions count toward the 12h minimum; overtime is logged separately. */
+    const RHFEM_START = '2026-12-02';    // rollout announced: 02/12 → 13/12 (12 days)
     const RHFEM_DEADLINE = '2026-12-13';
     const RHFEM_MIN_HOURS = 12;
     const RHFEM_ST = {
@@ -4522,6 +4595,7 @@
       const inScope = rows.length - c.na;
       const totalH = rows.reduce((a, x) => a + x.h.inH, 0);
       rfEl('rfTeamSub').textContent = `${c.done} of ${inScope} completed · ${Math.round(totalH * 10) / 10} office hours logged in total.`;
+      rhfemRenderOverall(rows, inScope);
       const tabs = rfEl('rfTabs'); tabs.innerHTML = '';
       [{ key: 'all', label: 'All', n: rows.length }].concat(RHFEM_ST_ORDER.map(k => ({ key: k, label: RHFEM_ST[k].icon + ' ' + RHFEM_ST[k].label, n: c[k] })))
         .forEach(t => {
@@ -4593,6 +4667,46 @@
         if (shotBtn) shotBtn.onclick = () => rhfemOpenShots(f.name, f.it.id);
         fbBody.append(tr);
       });
+    }
+
+    // Two "health bars" for the whole team: work done vs. time used.
+    // Work = office hours logged (each person capped at 12 h, so one person's extra hours can't hide
+    // someone else's zero) ÷ (12 h × people in scope). Time = days elapsed (today counted) ÷ 12 days.
+    function rhfemOverall(rows, inScope) {
+      const dayN = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+      const totalDays = dayN(RHFEM_DEADLINE) - dayN(RHFEM_START) + 1;
+      const usedDays = Math.max(0, Math.min(totalDays, dayN(ymd()) - dayN(RHFEM_START) + 1));
+      const needH = RHFEM_MIN_HOURS * inScope;
+      const doneH = rows.filter(x => x.st !== 'na').reduce((a, x) => a + Math.min(RHFEM_MIN_HOURS, x.h.inH), 0);
+      return {
+        totalDays, usedDays, needH, doneH: Math.round(doneH * 10) / 10,
+        workPct: needH ? doneH / needH * 100 : 0, timePct: usedDays / totalDays * 100
+      };
+    }
+    function rhfemRenderOverall(rows, inScope) {
+      const box = rfEl('rfOverall'); if (!box) return;
+      const o = rhfemOverall(rows, inScope);
+      const w = Math.round(o.workPct), t = Math.round(o.timePct);
+      // colour the work bar by how far it trails the time bar
+      const cls = o.workPct >= 100 || o.workPct >= o.timePct ? 'good' : o.workPct >= o.timePct * 0.7 ? 'warn' : 'bad';
+      const gapH = Math.max(0, Math.round((o.timePct / 100 * o.needH - o.doneH) * 10) / 10);
+      const leftH = Math.max(0, Math.round((o.needH - o.doneH) * 10) / 10);
+      const leftDays = o.totalDays - o.usedDays;
+      let verdict;
+      if (o.workPct >= 100) verdict = '✅ Team target reached.';
+      else if (cls === 'good') verdict = `✅ On track — work (${w}%) is keeping pace with time (${t}%).`;
+      else verdict = `${cls === 'bad' ? '🔴' : '🟠'} Behind schedule — ${t}% of the time is gone but only ${w}% of the work is done. `
+        + `${gapH} h short of where the team should be today; ${leftH} h still to go`
+        + (leftDays > 0 ? ` in ${leftDays} day${leftDays > 1 ? 's' : ''} (≈ ${Math.round(leftH / leftDays * 10) / 10} h/day for the team).` : '.');
+      box.innerHTML = `
+        <div class="rf-ov-row"><b>🧪 Team work done</b>
+          <div class="rf-ov-bar" title="Time marker: ${t}%"><span class="${cls}" style="width:${Math.min(100, o.workPct)}%"></span><i style="left:calc(${Math.min(100, o.timePct)}% - 1px)"></i></div>
+          <div class="rf-ov-val"><b>${w}%</b> · ${o.doneH} / ${o.needH} h</div></div>
+        <div class="rf-ov-row"><b>⏳ Time used</b>
+          <div class="rf-ov-bar"><span class="time" style="width:${o.timePct}%"></span></div>
+          <div class="rf-ov-val"><b>${t}%</b> · day ${o.usedDays} / ${o.totalDays} (02/12–13/12)</div></div>
+        <div class="rf-ov-verdict${cls === 'bad' ? ' bad' : ''}">${verdict}
+          <br><small class="sub">Work = office hours logged (max ${RHFEM_MIN_HOURS} h per person) ÷ (${RHFEM_MIN_HOURS} h × ${inScope} people). The thin line on the work bar marks where it should be today.</small></div>`;
     }
 
     function renderDashRhfem() {
